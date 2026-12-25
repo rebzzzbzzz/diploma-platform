@@ -1,0 +1,45 @@
+{% extends "works/base.html" %} {% block content %}
+<div class="max-w-2xl mx-auto">
+  <h1 class="text-2xl font-bold text-violet-900 mb-6">Новое произведение</h1>
+  <form
+    method="post"
+    class="bg-white p-6 rounded-2xl border-2 border-violet-200 space-y-4"
+  >
+    {% csrf_token %}
+    <input
+      name="title"
+      placeholder="Название"
+      required
+      class="w-full border-2 border-violet-100 rounded-lg p-3 focus:outline-none focus:border-violet-600"
+    />
+    <textarea
+      name="description"
+      placeholder="Краткое описание (по нему нейросеть ищет похожие!)"
+      required
+      rows="3"
+      class="w-full border-2 border-violet-100 rounded-lg p-3 focus:outline-none focus:border-violet-600"
+    ></textarea>
+    <input
+      name="tags"
+      placeholder="Теги через запятую"
+      class="w-full border-2 border-violet-100 rounded-lg p-3 focus:outline-none focus:border-violet-600"
+    />
+    <textarea
+      name="content"
+      placeholder="Текст произведения"
+      required
+      rows="10"
+      class="w-full border-2 border-violet-100 rounded-lg p-3 focus:outline-none focus:border-violet-600"
+    ></textarea>
+    <button
+      class="w-full bg-violet-700 text-white py-3 rounded-lg font-semibold hover:bg-violet-800 transition"
+    >
+      Опубликовать
+    </button>
+  </form>
+  <p class="text-sm text-gray-500 mt-3 text-center">
+    ⚠ Первое сохранение может занять 10–20 секунд — скачивается модель
+    нейросети.
+  </p>
+</div>
+{% endblock %}

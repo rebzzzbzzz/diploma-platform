@@ -1,0 +1,68 @@
+{% extends "works/base.html" %} {% load extras %} {% block content %}
+
+<div class="bg-violet-500 rounded-2xl p-8 mb-8 text-white">
+  <h1 class="text-3xl font-bold mb-2">Мир новелл</h1>
+  <p class="text-violet-100">
+    Читайте, публикуйте и находите книги по вкусу — рекомендации строит
+    нейросеть.
+  </p>
+</div>
+
+{% if personalized %}
+<section class="mb-10">
+  <h2 class="text-xl font-bold text-violet-900 mb-1">✨ Подобрано для вас</h2>
+  <p class="text-gray-500 text-sm mb-4">На основе ваших лайков</p>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    {% for w in personalized %}
+    <a
+      href="{% url 'work_detail' w.pk %}"
+      class="card bg-white rounded-xl p-5 border-2 border-violet-200 block"
+    >
+      <div class="text-2xl mb-2">🧠</div>
+      <h3 class="font-semibold text-violet-800">{{ w.title }}</h3>
+      <p class="text-sm text-gray-600 mt-2 line-clamp-2">{{ w.description }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<h2 class="text-xl font-bold text-violet-900 mb-4">📚 Все произведения</h2>
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+  {% for w in works %}
+  <a
+    href="{% url 'work_detail' w.pk %}"
+    class="card bg-white rounded-xl p-6 border-2 border-violet-100 block"
+  >
+    <div class="flex items-center gap-2 mb-3">
+      <span
+        class="w-7 h-7 rounded-full bg-violet-700 text-white flex items-center justify-center text-xs font-bold"
+        >{{ w.author.username|slice:":1"|upper }}</span
+      >
+      <span class="text-xs text-gray-500">{{ w.author.username }}</span>
+    </div>
+    <h3 class="font-semibold text-gray-900 text-lg">{{ w.title }}</h3>
+    <p class="text-sm text-gray-600 mt-2 line-clamp-3">{{ w.description }}</p>
+    {% if w.tags %}
+    <div class="flex flex-wrap gap-1 mt-3">
+      {% for tag in w.tags|split_tags %}
+      <span
+        class="text-[11px] bg-violet-100 text-violet-800 px-2 py-0.5 rounded-full font-medium"
+        >{{ tag }}</span
+      >
+      {% endfor %}
+    </div>
+    {% endif %}
+  </a>
+  {% empty %}
+  <p class="text-gray-500">
+    Пока пусто.
+    <a
+      href="{% url 'work_create' %}"
+      class="text-violet-700 underline font-medium"
+      >Опубликуйте первое!</a
+    >
+  </p>
+  {% endfor %}
+</div>
+{% endblock %}

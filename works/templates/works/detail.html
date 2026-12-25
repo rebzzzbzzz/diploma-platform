@@ -1,0 +1,68 @@
+{% extends "works/base.html" %} {% load extras %} {% block title %}{{ work.title
+}}{% endblock %} {% block content %}
+
+<a
+  href="{% url 'work_list' %}"
+  class="text-violet-700 text-sm hover:underline font-medium"
+  >← Все произведения</a
+>
+
+<article
+  class="bg-white rounded-2xl p-8 shadow-sm border-2 border-violet-200 mt-4"
+>
+  <div class="flex items-center justify-between flex-wrap gap-4">
+    <div>
+      <h1 class="text-3xl font-bold text-violet-900">{{ work.title }}</h1>
+      <p class="text-gray-500 text-sm mt-1">
+        {{ work.created_at|date:"d.m.Y" }} · Автор: {{ work.author.username }}
+      </p>
+    </div>
+    <form method="post" action="{% url 'toggle_like' work.pk %}" class="inline">
+      {% csrf_token %}
+      <button
+        type="submit"
+        class="px-5 py-2 rounded-lg font-semibold transition {% if liked %}bg-violet-700 text-white{% else %}bg-violet-100 text-violet-800 hover:bg-violet-200{% endif %}"
+      >
+        {% if liked %}💖{% else %}🤍{% endif %} {{ likes_count }}
+      </button>
+    </form>
+  </div>
+
+  {% if work.tags %}
+  <div class="flex flex-wrap gap-2 mt-4">
+    {% for tag in work.tags|split_tags %}
+    <span
+      class="text-xs bg-violet-100 text-violet-800 px-3 py-1 rounded-full font-medium"
+      >#{{ tag }}</span
+    >
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <p class="mt-6 text-gray-600 italic border-l-4 border-violet-500 pl-4">
+    {{ work.description }}
+  </p>
+  <div class="mt-8 whitespace-pre-wrap text-gray-800 leading-relaxed">
+    {{ work.content }}
+  </div>
+</article>
+
+{% if similar %}
+<section class="mt-10">
+  <h2 class="text-xl font-bold text-violet-900 mb-1">🧠 Похоже по смыслу</h2>
+  <p class="text-gray-500 text-sm mb-4">
+    Нейросеть сравнила описания через векторные эмбеддинги
+  </p>
+  <div class="grid sm:grid-cols-3 gap-4">
+    {% for w in similar %}
+    <a
+      href="{% url 'work_detail' w.pk %}"
+      class="card bg-white p-5 rounded-xl border-2 border-violet-200 block"
+    >
+      <h3 class="font-semibold text-violet-800">{{ w.title }}</h3>
+      <p class="text-sm text-gray-600 mt-2 line-clamp-2">{{ w.description }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %} {% endblock %}

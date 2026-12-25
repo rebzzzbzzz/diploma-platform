@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Авторская платформа{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #ece9f2;
+      }
+      .card {
+        transition: all 0.2s ease;
+      }
+      .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(91, 33, 182, 0.12);
+      }
+    </style>
+  </head>
+  <body class="text-gray-800 min-h-screen flex flex-col">
+    <nav class="bg-white border-b-2 border-violet-200 sticky top-0 z-50">
+      <div
+        class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between"
+      >
+        <a
+          href="{% url 'work_list' %}"
+          class="flex items-center gap-2 font-bold text-xl text-violet-800"
+        >
+          <span class="text-2xl">📖</span> Inkwell
+        </a>
+        <div class="flex items-center gap-5 text-sm font-medium">
+          {% if user.is_authenticated %}
+          <a
+            href="{% url 'work_create' %}"
+            class="bg-violet-700 text-white px-4 py-2 rounded-lg hover:bg-violet-800 transition"
+            >+ Опубликовать</a
+          >
+          <a
+            href="{% url 'profile' %}"
+            class="flex items-center gap-2 text-violet-800 hover:text-violet-950 transition"
+          >
+            <span
+              class="w-8 h-8 rounded-full bg-violet-700 text-white flex items-center justify-center text-xs font-bold"
+              >{{ user.username|slice:":1"|upper }}</span
+            >
+            {{ user.username }}
+          </a>
+          <a
+            href="{% url 'logout' %}"
+            class="text-gray-500 hover:text-red-600 transition"
+            >Выйти</a
+          >
+          {% else %}
+          <a
+            href="{% url 'login' %}"
+            class="text-violet-700 hover:text-violet-900 transition"
+            >Войти</a
+          >
+          <a
+            href="{% url 'register' %}"
+            class="bg-violet-700 text-white px-4 py-2 rounded-lg hover:bg-violet-800 transition"
+            >Начать читать</a
+          >
+          {% endif %}
+        </div>
+      </div>
+    </nav>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-6 py-8">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer
+      class="border-t border-violet-200 py-6 text-center text-sm text-gray-500"
+    >
+      Дипломный проект · Веб-платформа с интеллектуальной системой рекомендаций
+    </footer>
+  </body>
+</html>

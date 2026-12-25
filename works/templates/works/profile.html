@@ -1,0 +1,37 @@
+{% extends "works/base.html" %} {% block content %}
+<h1 class="text-2xl font-bold text-violet-900 mb-6">👤 {{ user.username }}</h1>
+
+<h2 class="text-lg font-semibold text-gray-800 mb-3">
+  Мои произведения ({{ works|length }})
+</h2>
+<div class="grid sm:grid-cols-2 gap-4 mb-10">
+  {% for w in works %}
+  <a
+    href="{% url 'work_detail' w.pk %}"
+    class="card bg-white p-5 rounded-xl border-2 border-violet-200 block"
+  >
+    <h3 class="font-semibold text-violet-800">{{ w.title }}</h3>
+    <p class="text-sm text-gray-600 mt-1 line-clamp-2">{{ w.description }}</p>
+  </a>
+  {% empty %}
+  <p class="text-gray-500">Пока ничего не опубликовано.</p>
+  {% endfor %}
+</div>
+
+<h2 class="text-lg font-semibold text-gray-800 mb-3">
+  💖 Понравилось ({{ liked|length }})
+</h2>
+<div class="grid sm:grid-cols-2 gap-4">
+  {% for w in liked %}
+  <a
+    href="{% url 'work_detail' w.pk %}"
+    class="card bg-white p-5 rounded-xl border-2 border-violet-200 block"
+  >
+    <h3 class="font-semibold text-gray-900">{{ w.title }}</h3>
+    <p class="text-sm text-gray-600 mt-1 line-clamp-2">{{ w.description }}</p>
+  </a>
+  {% empty %}
+  <p class="text-gray-500">Ещё ничего не лайкнуто.</p>
+  {% endfor %}
+</div>
+{% endblock %}
