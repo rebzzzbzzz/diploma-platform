@@ -28,6 +28,7 @@ def work_detail(request, pk):
         'liked': liked, 'likes_count': work.likes.count()
     })
 
+@login_required
 def profile(request):
     works = Work.objects.filter(author=request.user)
     liked = [l.work for l in request.user.work_likes.all()]
